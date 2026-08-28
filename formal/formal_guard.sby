@@ -1,0 +1,40 @@
+[tasks]
+bmc_buggy    buggy
+bmc_golden   golden
+prove_golden golden
+
+[options]
+bmc_buggy:
+mode bmc
+depth 20
+
+bmc_golden:
+mode bmc
+depth 20
+
+prove_golden:
+mode prove
+depth 20
+
+[engines]
+smtbmc z3
+# smtbmc boolector
+
+[script]
+buggy:  verilog_defines -DBUGGY_DUT
+golden: verilog_defines -UGOLDEN_DUT
+read -formal arbiter_pkg.sv
+read -formal rr_arbiter.sv
+read -formal rr_arbiter_buggy.sv
+read -formal arbiter_properties.sv
+read -formal arbiter_fairness.sv
+read -formal arbiter_formal.sv
+prep -top arbiter_formal
+
+[files]
+../rtl/arbiter_pkg.sv
+../rtl/rr_arbiter.sv
+../rtl/rr_arbiter_buggy.sv
+arbiter_properties.sv
+arbiter_fairness.sv
+arbiter_formal.sv

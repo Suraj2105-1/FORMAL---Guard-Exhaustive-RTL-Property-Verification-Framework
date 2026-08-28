@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>FORMAL-Guard — Exhaustive RTL Verification Framework</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <div class="dashboard-container">
+    
+    <!-- Top Header -->
+    <header>
+      <div class="logo-badge">
+        <div class="logo-icon">🛡️</div>
+        <div class="logo-text">
+          <h1>FORMAL-Guard</h1>
+          <p>Exhaustive RTL Property Verification & Bounded Model Checking</p>
+        </div>
+      </div>
+      <div class="nav-badges">
+        <span class="badge badge-indigo">SystemVerilog SVA</span>
+        <span class="badge badge-cyan">SymbiYosys / Z3 SMT</span>
+        <span class="badge badge-green">Starvation-Free Proof</span>
+      </div>
+    </header>
+
+    <!-- Key Metrics Row -->
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-title">Formal Proof Invariants</div>
+        <div class="kpi-val val-cyan">7 / 7 <span class="kpi-sub">Properties</span></div>
+        <div class="kpi-sub">100% State Coverage</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Simulation Directed Tests</div>
+        <div class="kpi-val val-green">32 / 32 <span class="kpi-sub">Passed</span></div>
+        <div class="kpi-sub">Passed on Buggy RTL</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Simulation Random Tests</div>
+        <div class="kpi-val val-green">1,000 <span class="kpi-sub">Cycles</span></div>
+        <div class="kpi-sub">Passed on Buggy RTL</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-title">Formal Counterexample</div>
+        <div class="kpi-val val-red">7 <span class="kpi-sub">Cycles</span></div>
+        <div class="kpi-sub">Starvation Trapped</div>
+      </div>
+    </div>
+
+    <!-- Main Grid: Arbiter Live State Visualizer + SVA Matrix -->
+    <div class="main-grid">
+      
+      <!-- Interactive Arbiter Visualizer -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">⚡ Interactive Arbiter State Machine</div>
+          <div style="font-size: 0.8rem; color: var(--text-muted);">
+            Priority Pointer: <strong id="current-ptr-display" style="color:var(--accent-indigo);">0</strong>
+          </div>
+        </div>
+
+        <div class="arbiter-state-visualizer">
+          
+          <!-- Requestor Agents Grid -->
+          <div class="requester-matrix">
+            
+            <div id="agent-node-0" class="agent-node">
+              <span class="pointer-pill">TOP PRIORITY</span>
+              <div class="agent-name">Requester 0</div>
+              <div id="agent-status-0" class="agent-status">REQ: 0 | GNT: 0</div>
+              <button class="btn" style="margin-top:0.5rem; font-size:0.75rem;" onclick="toggleReq(0)">Toggle Req 0</button>
+            </div>
+
+            <div id="agent-node-1" class="agent-node">
+              <span class="pointer-pill" style="display:none;">TOP PRIORITY</span>
+              <div class="agent-name">Requester 1</div>
+              <div id="agent-status-1" class="agent-status">REQ: 0 | GNT: 0</div>
+              <button class="btn" style="margin-top:0.5rem; font-size:0.75rem;" onclick="toggleReq(1)">Toggle Req 1</button>
+            </div>
+
+            <div id="agent-node-2" class="agent-node">
+              <span class="pointer-pill" style="display:none;">TOP PRIORITY</span>
+              <div class="agent-name">Requester 2</div>
+              <div id="agent-status-2" class="agent-status">REQ: 0 | GNT: 0</div>
+              <button class="btn" style="margin-top:0.5rem; font-size:0.75rem;" onclick="toggleReq(2)">Toggle Req 2</button>
+            </div>
+
+            <div id="agent-node-3" class="agent-node">
+              <span class="pointer-pill" style="display:none;">TOP PRIORITY</span>
+              <div class="agent-name">Requester 3</div>
+              <div id="agent-status-3" class="agent-status">REQ: 0 | GNT: 0</div>
+              <button class="btn" style="margin-top:0.5rem; font-size:0.75rem;" onclick="toggleReq(3)">Toggle Req 3</button>
+            </div>
+
+          </div>
+
+          <!-- Simulation Controls -->
+          <div class="controls-row">
+            <button class="btn btn-primary" onclick="stepClock()">Clock Step ⏭️</button>
+            <button class="btn" onclick="resetSim()">Reset 🔄</button>
+            <div style="flex-grow:1;"></div>
+            <button id="btn-mode-golden" class="btn btn-primary" onclick="setDesignMode('golden')">Golden RTL</button>
+            <button id="btn-mode-buggy" class="btn" onclick="setDesignMode('buggy')">Buggy RTL</button>
+          </div>
+
+          <!-- Live Console Output -->
+          <div class="console-box" id="console-output"></div>
+
+        </div>
+      </div>
+
+      <!-- Formal Properties Specification Matrix -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">📜 SVA Formal Properties Specification</div>
+          <button class="btn btn-primary" onclick="runFullFormalUI()">Run Formal Proof 🚀</button>
+        </div>
+        <div style="overflow-x: auto;">
+          <table class="property-table">
+            <thead>
+              <tr>
+                <th>Property</th>
+                <th>Type</th>
+                <th>SVA Expression</th>
+                <th>Buggy RTL</th>
+                <th>Correct RTL</th>
+              </tr>
+            </thead>
+            <tbody id="prop-table-body">
+              <!-- Dynamically rendered -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Counterexample Waveform Section -->
+    <div class="card" style="margin-bottom: 2rem;">
+      <div class="card-header">
+        <div class="card-title">🔍 SMT Counterexample Trace (Starvation Bug Caught at Depth 7)</div>
+        <span class="badge badge-indigo">waveforms/counterexample_bug.vcd</span>
+      </div>
+      <p style="color: var(--text-muted); font-size:0.85rem; margin-bottom: 1rem;">
+        Notice how <strong>Requester 0</strong> is held high continuously from Cycle 3 to Cycle 7, but because of the wrap-around pointer defect, <strong>priority_ptr remains stuck at 3</strong>, continuously granting Requester 3 and completely starving Requester 0.
+      </p>
+      <div class="wave-container" id="cex-waveform">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

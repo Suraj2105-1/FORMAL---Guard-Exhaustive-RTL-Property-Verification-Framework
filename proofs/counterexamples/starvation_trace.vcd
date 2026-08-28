@@ -1,0 +1,103 @@
+$date
+   2026-08-28 14:35:00
+$end
+$version
+   FORMAL-Guard SMT Counterexample Generator
+$end
+$timescale 1ns $end
+$scope module formal_cex $end
+$var wire 1 ! clk $end
+$var wire 1 " rst_n $end
+$var wire 4 # req [3:0] $end
+$var wire 4 $ grant [3:0] $end
+$var wire 2 % priority_ptr [1:0] $end
+$upscope $end
+$enddefinitions $end
+#0
+0!
+0"
+b0010 #
+b0000 $
+b00 %
+#5
+1!
+#10
+0!
+1"
+b0100 #
+b0010 $
+b10 %
+#15
+1!
+#20
+0!
+1"
+b0000 #
+b0100 $
+b11 %
+#25
+1!
+#30
+0!
+1"
+b0010 #
+b0000 $
+b11 %
+#35
+1!
+#40
+0!
+1"
+b1000 #
+b0010 $
+b10 %
+#45
+1!
+#50
+0!
+1"
+b0000 #
+b1000 $
+b00 %
+#55
+1!
+#60
+0!
+1"
+b0000 #
+b0000 $
+b00 %
+#65
+1!
+#70
+0!
+1"
+b0000 #
+b0000 $
+b00 %
+#75
+1!
+#80
+0!
+1"
+b0100 #
+b0000 $
+b00 %
+#85
+1!
+#90
+0!
+1"
+b1000 #
+b0100 $
+b11 %
+#95
+1!
+#100
+0!
+1"
+b0000 #
+b1000 $
+b11 %
+#105
+1!

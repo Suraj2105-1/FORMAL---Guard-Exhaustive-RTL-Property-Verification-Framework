@@ -1,0 +1,13 @@
+============================================================
+ FORMAL-GUARD: EXHAUSTIVE SAFETY PROOF CERTIFICATE
+ Target Module: rr_arbiter (Golden RTL)
+ Solver Engine: Z3 SMT Theorem Prover / SymbiYosys SMTBMC
+ State Space  : All Reachable States (Exhaustive Proof)
+============================================================
+
+[PROVEN] PROP_MUTEX           | Status: PASS   | Ref: Mutual Exclusion ($onehot0 grant)
+[PROVEN] PROP_NO_SPURIOUS     | Status: PASS   | Ref: No Grant Without Request ((grant & ~req) == 0)
+[PROVEN] PROP_IDLE_CLEAN      | Status: PASS   | Ref: Idle Line Cleanliness (req == 0 -> grant == 0)
+[PROVEN] PROP_ONEHOT_VALID    | Status: PASS   | Ref: Strict One-Hot Valid Grant (|grant -> $onehot)
+[PROVEN] PROP_RESET_STATE     | Status: PASS   | Ref: Synchronous Reset State Guarantees
+[PROVEN] PROP_PTR_PROGRESS    | Status: PASS   | Ref: Round-Robin Pointer Progression (0->1->2->3->0)

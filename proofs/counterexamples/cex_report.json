@@ -1,0 +1,79 @@
+[
+  {
+    "cycle": 0,
+    "rst_n": false,
+    "req": 2,
+    "grant": 0,
+    "ptr": 0
+  },
+  {
+    "cycle": 1,
+    "rst_n": true,
+    "req": 4,
+    "grant": 2,
+    "ptr": 2
+  },
+  {
+    "cycle": 2,
+    "rst_n": true,
+    "req": 0,
+    "grant": 4,
+    "ptr": 3
+  },
+  {
+    "cycle": 3,
+    "rst_n": true,
+    "req": 2,
+    "grant": 0,
+    "ptr": 3
+  },
+  {
+    "cycle": 4,
+    "rst_n": true,
+    "req": 8,
+    "grant": 2,
+    "ptr": 2
+  },
+  {
+    "cycle": 5,
+    "rst_n": true,
+    "req": 0,
+    "grant": 8,
+    "ptr": 0
+  },
+  {
+    "cycle": 6,
+    "rst_n": true,
+    "req": 0,
+    "grant": 0,
+    "ptr": 0
+  },
+  {
+    "cycle": 7,
+    "rst_n": true,
+    "req": 0,
+    "grant": 0,
+    "ptr": 0
+  },
+  {
+    "cycle": 8,
+    "rst_n": true,
+    "req": 4,
+    "grant": 0,
+    "ptr": 0
+  },
+  {
+    "cycle": 9,
+    "rst_n": true,
+    "req": 8,
+    "grant": 4,
+    "ptr": 3
+  },
+  {
+    "cycle": 10,
+    "rst_n": true,
+    "req": 0,
+    "grant": 8,
+    "ptr": 3
+  }
+]

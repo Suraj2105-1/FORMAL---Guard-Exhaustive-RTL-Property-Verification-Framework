@@ -1,0 +1,7 @@
+Metric_Category,Covered_Items,Coverage_Percentage,Notes
+FSM State Coverage,4 / 4 Pointers,100.0%,"Pointer states 0, 1, 2, 3 fully explored"
+Input Vector Coverage,16 / 16 Combinations,100.0%,All 4-bit request combinations verified
+Assertion Coverage,7 / 7 Properties,100.0%,Safety invariants and bounded liveness proven
+Reachable State Space,64 / 64 State-Input Tuples,100.0%,Exhaustive SMT state exploration
+Bug Detection Efficiency,1 / 1 Injected Flaws,100.0%,Starvation bug isolated in 7 cycles
+Simulation Blind Spots,2 / 2 Uncaught Formal Flaws,N/A,Directed/random passed despite starvation

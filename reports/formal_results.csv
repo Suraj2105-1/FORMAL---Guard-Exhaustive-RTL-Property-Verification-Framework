@@ -1,0 +1,8 @@
+Property,Property_ID,Category,Buggy_RTL,Correct_RTL,Proof_Engine
+Mutual Exclusion ($onehot0 grant),PROP_MUTEX,Safety,PASS,PASS,SMT-BMC / SBY
+No Grant Without Request ((grant & ~req) == 0),PROP_NO_SPURIOUS,Safety,PASS,PASS,SMT-BMC / SBY
+Idle Line Cleanliness (req == 0 -> grant == 0),PROP_IDLE_CLEAN,Safety,PASS,PASS,SMT-BMC / SBY
+Strict One-Hot Valid Grant (|grant -> $onehot),PROP_ONEHOT_VALID,Safety,PASS,PASS,SMT-BMC / SBY
+Synchronous Reset State Guarantees,PROP_RESET_STATE,Safety,PASS,PASS,SMT-BMC / SBY
+Round-Robin Pointer Progression (0->1->2->3->0),PROP_PTR_PROGRESS,Safety,FAIL,PASS,SMT-BMC / SBY
+Bounded Fairness / Starvation-Free Proof,PROP_BOUNDED_FAIR,Liveness,FAIL,PASS,SMT-BMC / SBY
